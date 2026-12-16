@@ -47,7 +47,7 @@
             <dependency>
                 <groupId>de.cismet</groupId>
                 <artifactId>cismet-ext-bom</artifactId>
-                <version>10.1.3</version>
+                <version>10.1.5</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
@@ -56,13 +56,13 @@
             <dependency>
                 <groupId>de.cismet.commons</groupId>
                 <artifactId>cismet-commons</artifactId>
-                <version>10.0-prerelease-1</version>
+                <version>10.0-prerelease-4</version>
                 <type>jar</type>
             </dependency>
             <dependency>
                 <groupId>de.cismet.commons</groupId>
                 <artifactId>cismet-commons</artifactId>
-                <version>10.0-prerelease-1</version>
+                <version>10.0-prerelease-4</version>
                 <type>test-jar</type>
             </dependency>
             <dependency>
@@ -139,7 +139,6 @@
         <dependency>
             <groupId>org.apache.httpcomponents.core5</groupId>
             <artifactId>httpcore5</artifactId>
-            <version>5.3.6</version>
         </dependency>
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
@@ -230,6 +229,13 @@
             <groupId>org.xhtmlrenderer</groupId>
             <artifactId>core-renderer</artifactId>
             <version>R8</version>
+            <exclusions>
+                <!-- openpdf (from jasperreports) supplies the com.lowagie classes -->
+                <exclusion>
+                    <groupId>com.lowagie</groupId>
+                    <artifactId>itext</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
         <dependency>
             <groupId>commons-net</groupId>
@@ -258,9 +264,8 @@
             FIXME: replace with org.jfree
         -->
         <dependency>
-            <groupId>jfree</groupId>
+            <groupId>org.jfree</groupId>
             <artifactId>jcommon</artifactId>
-            <version>1.0.15</version>
         </dependency>
         
         <!-- BEGIN: Test Dependencies -->
